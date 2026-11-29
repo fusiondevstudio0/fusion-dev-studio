@@ -53,3 +53,11 @@ body {
 @media (max-width: 820px) {
   .a-video { animation: fadeIn 1.2s ease both; }
 }
+
+/* Mobile: scroll hone wale text ke kinare fade ho jayen */
+@media (max-width: 1023px) {
+  .fade-edges {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 70px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 70px), transparent 100%);
+  }
+}

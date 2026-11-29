@@ -343,7 +343,7 @@ function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-white/30 bg-white/[0.06] py-4 text-[10px] font-medium uppercase tracking-[0.3em] text-white transition-colors duration-500 hover:border-white disabled:opacity-70"
+        className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-white/30 bg-white/[0.06] max-lg:bg-[#0b0c11]/70 py-4 text-[10px] font-medium uppercase tracking-[0.3em] text-white transition-colors duration-500 hover:border-white disabled:opacity-70"
       >
         <span
           className={`absolute inset-0 translate-y-full bg-white transition-transform duration-500 ${EASE} group-hover:translate-y-0`}
@@ -1205,22 +1205,22 @@ export default function Hero() {
 
           {/* ---------- PANEL 1 : CONTACT (centered) ---------- */}
           <div className="relative flex h-1/3 flex-col">
-            <button
-              onClick={() => gotoPanel(0)}
-              className="group absolute left-6 top-6 z-20 flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-white/60 transition-colors hover:text-white lg:left-12 lg:top-10"
-            >
-              <span className="transition-transform duration-500 group-hover:-translate-y-1">
-                ↑
-              </span>{" "}
-              Projects
-            </button>
-            <div className="absolute right-6 top-6 z-20 lg:right-12 lg:top-9">
+            <div className="relative z-20 flex shrink-0 items-center justify-between px-6 pt-6 lg:px-12 lg:pt-9">
+              <button
+                onClick={() => gotoPanel(0)}
+                className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-white/60 transition-colors hover:text-white"
+              >
+                <span className="transition-transform duration-500 group-hover:-translate-y-1">
+                  ↑
+                </span>{" "}
+                Projects
+              </button>
               <CloseBtn onClick={closeHub} />
             </div>
 
             <div
               data-scroll
-              className="thin-scroll relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-16 pt-20 lg:px-12 lg:pb-20 lg:pt-14"
+              className="thin-scroll fade-edges relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-12 pt-2 lg:px-12 lg:pb-10 lg:pt-2"
             >
               {/* Heading + form ek group, window ke beech me */}
               <div className="my-auto flex flex-col gap-8 lg:gap-10">
@@ -1313,17 +1313,19 @@ export default function Hero() {
               </div>
             </div>
 
-            <button
-              onClick={() => gotoPanel(2)}
-              className="group absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 lg:bottom-6"
-            >
-              <span className="text-[clamp(9px,.7vw,13px)] uppercase tracking-[0.3em] text-white/60 transition-colors group-hover:text-white">
-                Scroll to footer
-              </span>
-              <span className="animate-bounce text-xs text-white/60 group-hover:text-accent">
-                ↓
-              </span>
-            </button>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center bg-gradient-to-t from-[#0b0c11]/95 via-[#0b0c11]/70 to-transparent px-6 pb-3 pt-10">
+              <button
+                onClick={() => gotoPanel(2)}
+                className="pointer-events-auto group flex flex-col items-center gap-1"
+              >
+                <span className="text-[9px] uppercase tracking-[0.3em] text-white/60 transition-colors group-hover:text-white">
+                  Scroll to footer
+                </span>
+                <span className="animate-bounce text-xs text-white/60 group-hover:text-accent">
+                  ↓
+                </span>
+              </button>
+            </div>
           </div>
 
           {/* ---------- PANEL 2 : FOOTER ---------- */}
