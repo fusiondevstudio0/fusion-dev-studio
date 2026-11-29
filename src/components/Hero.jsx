@@ -383,6 +383,26 @@ export default function Hero() {
   const canvasRef = useRef(null);
   const touchLockRef = useRef(0);
   const [isMobile] = useState(detectMobile);
+  const [videoSrc, setVideoSrc] = useState(heroVideo);
+
+  // Desktop: video ko poora download karke memory se chalao (smooth seeking ke liye)
+  useEffect(() => {
+    if (isMobile) return;
+    let url;
+    let cancelled = false;
+    fetch(heroVideo)
+      .then((r) => r.blob())
+      .then((b) => {
+        if (cancelled) return;
+        url = URL.createObjectURL(b);
+        setVideoSrc(url);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [isMobile]);
   const parallaxRef = useRef(null);
   const stageRef = useRef(0);
   const targetRef = useRef(0);
@@ -878,10 +898,10 @@ export default function Hero() {
           ) : (
             <video
               ref={videoRef}
-              src={heroVideo}
+              src={videoSrc}
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               className="a-video h-full w-full object-cover"
             />
           )}
