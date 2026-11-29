@@ -1139,7 +1139,7 @@ export default function Hero() {
 
             <div
               data-scroll
-              className="thin-scroll fade-edges relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-6 pt-2 lg:px-12 lg:pb-6 lg:pt-2"
+              className="thin-scroll fade-edges relative mt-4 grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-6 pb-6 md:grid-cols-3 lg:mt-8 lg:content-center lg:gap-6 lg:px-12 lg:pb-6"
             >
               {CATEGORIES.map((c, i) => {
                 const items = PROJECTS[c.id] ?? [];
@@ -1231,7 +1231,7 @@ export default function Hero() {
 
             <div
               data-scroll
-              className="thin-scroll fade-edges relative mt-4 grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-6 pb-6 md:grid-cols-3 lg:mt-8 lg:content-center lg:gap-6 lg:px-12 lg:pb-6"
+              className="thin-scroll fade-edges relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-6 pt-2 lg:px-12 lg:pb-6 lg:pt-2"
             >
               {/* Heading + form ek group, window ke beech me */}
               <div className="my-auto flex flex-col gap-8 lg:gap-10">
