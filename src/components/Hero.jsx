@@ -25,6 +25,11 @@ const DEBUG_WHEEL = false; // true karo -> console me wheel info dikhega (sirf d
 const PANELS = 3; // 0 = Projects, 1 = Contact, 2 = Footer
 
 const CONTACT_EMAIL = "fusiondevstudio2007@gmail.com";
+const EMAILJS = {
+  serviceId: "service_d1l3n7n",
+  templateId: "template_ansjeg8",
+  publicKey: "PvyEkDMFYbZUKXT_q",
+};
 const CONTACTS = [
   {
     type: "phone",
@@ -212,21 +217,25 @@ function ContactForm() {
     if (data._honey) return;
     setStatus("sending");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...data,
-          _subject: `New project enquiry from ${data.name}`,
-          _template: "table",
+          service_id: EMAILJS.serviceId,
+          template_id: EMAILJS.templateId,
+          user_id: EMAILJS.publicKey,
+          template_params: {
+            name: data.name,
+            email: data.email,
+            title: `${data.service} - ${data.name}`,
+            time: new Date().toLocaleString(),
+            service: data.service,
+            phone: data.phone || "Not provided",
+            message: `${data.message}\n\n— Service: ${data.service} | Phone: ${data.phone || "Not provided"} | Email: ${data.email}`,
+          },
         }),
       });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === "false" || json.success === false)
-        throw new Error("failed");
+      if (!res.ok) throw new Error(await res.text());
       form.reset();
       setStatus("sent");
     } catch {
@@ -1130,7 +1139,7 @@ export default function Hero() {
 
             <div
               data-scroll
-              className="thin-scroll fade-edges relative mt-4 grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-6 pb-24 md:grid-cols-3 lg:mt-8 lg:content-center lg:gap-6 lg:px-12 lg:pb-20"
+              className="thin-scroll fade-edges relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-6 pt-2 lg:px-12 lg:pb-6 lg:pt-2"
             >
               {CATEGORIES.map((c, i) => {
                 const items = PROJECTS[c.id] ?? [];
