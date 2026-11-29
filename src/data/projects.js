@@ -1,16 +1,24 @@
 /* =====================================================================
    APNE PROJECTS YAHAN ADD KARO
    ---------------------------------------------------------------------
-   1. Project ki image ko  public/projects/  folder me rakho
-      (agar folder nahi hai to `public` ke andar `projects` naam ka folder banao)
-   2. Neeche us category ki list me ek naya { ... } block copy-paste karo:
+   1. Image ko  src/assets/project_imgs/  me rakho
+   2. Neeche upar wali import list me ek line add karo:
+        import meriImage from '../assets/project_imgs/meri-image.jpg'
+   3. Us category ki list me ek naya { ... } block copy-paste karo:
         title       -> project ka naam
         description -> 1-2 lines
         tags        -> technologies / tools
-        image       -> "/projects/file-name.jpg"
+        image       -> meriImage   (quotes ke bina, import wala naam)
         link        -> live project ka URL ('' chhor do to card clickable nahi hoga)
    Categories ke ids: custom | wordpress | 3d
    ===================================================================== */
+
+import carImg from '../assets/project_imgs/car.jpg'
+import feshionImg from '../assets/project_imgs/feshiOne_under_30kb.webp'
+import shoesImg from '../assets/project_imgs/shoes_web_under_30kb.jpg'
+import selvaImg from '../assets/project_imgs/selva_under_30kb.webp'
+import wp1Img from '../assets/project_imgs/wordpress1.png'
+import wp2Img from '../assets/project_imgs/wordpress2.png'
 
 export const CATEGORIES = [
   {
@@ -40,30 +48,30 @@ export const PROJECTS = {
   custom: [
     {
       title: 'Mustang Car Website',
-      description: 'Car dealership website built with React, HTML and TAILWIND-CSS for a seamless user experience.',
-      tags: ['React', 'HTML', 'TAILWIND-CSS'],
-      image: 'src/assets/project_imgs/car.jpg',
+      description: 'Car dealership website built with React, HTML and Tailwind CSS for a seamless user experience.',
+      tags: ['React', 'HTML', 'Tailwind CSS'],
+      image: carImg,
       link: 'https://car-brand-project-five.vercel.app/',
     },
     {
       title: 'Feshin E-commerce Store',
       description: 'E-commerce store built with React, HTML and Tailwind CSS, featuring a modern design and smooth user experience.',
-      tags: ['React', 'HTML', 'Tailwind-css'],
-      image: 'src/assets/project_imgs/feshiOne_under_30kb.webp',
+      tags: ['React', 'HTML', 'Tailwind CSS'],
+      image: feshionImg,
       link: 'https://feshionia.vercel.app/',
     },
     {
       title: 'Shoe Store Website',
       description: 'Shoe store website built with React, HTML and Tailwind CSS, featuring a modern design and smooth user experience.',
-      tags: ['React', 'HTML', 'Tailwind-css'],
-      image: 'src/assets/project_imgs/shoes_web_under_30kb.jpg',
+      tags: ['React', 'HTML', 'Tailwind CSS'],
+      image: shoesImg,
       link: 'https://shoewebproject.vercel.app/',
     },
     {
-      title: 'Resturant Website',
-      description: 'Resturant website built with React, HTML and Tailwind CSS, featuring a modern design and smooth user experience.',
-      tags: ['React', 'HTML', 'Tailwind-css'],
-      image: 'src/assets/project_imgs/selva_under_30kb.webp',
+      title: 'Restaurant Website',
+      description: 'Restaurant website built with React, HTML and Tailwind CSS, featuring a modern design and smooth user experience.',
+      tags: ['React', 'HTML', 'Tailwind CSS'],
+      image: selvaImg,
       link: 'https://my-resturent-mu.vercel.app/',
     },
   ],
@@ -72,14 +80,14 @@ export const PROJECTS = {
       title: 'Coffee Shop Website',
       description: 'Coffee shop website built with WordPress and Elementor, featuring a modern design and smooth user experience.',
       tags: ['WordPress', 'Elementor'],
-      image: 'src/assets/project_imgs/wordpress2.png',
+      image: wp2Img,
       link: 'https://effervescent-cranachan-43ce32.netlify.app/',
     },
     {
       title: 'GYM Website',
       description: 'GYM website built with WordPress and Elementor, featuring a modern design and smooth user experience.',
-      tags: ['WooCommerce', 'Custom Theme'],
-      image: 'src/assets/project_imgs/wordpress1.png',
+      tags: ['WordPress', 'Elementor'],
+      image: wp1Img,
       link: 'https://bright-malasada-8e4ffb.netlify.app/',
     },
   ],
@@ -88,14 +96,14 @@ export const PROJECTS = {
       title: '3D Product Render',
       description: 'Short description of what you modeled and where it is used.',
       tags: ['Blender', 'Cycles'],
-      image: '/projects/3d-1.jpg',
-      link: 'https://example.com',
+      image: '',
+      link: '',
     },
     {
       title: '3D Character',
       description: 'Short description of what you modeled and where it is used.',
       tags: ['Blender', 'Animation'],
-      image: '/projects/3d-2.jpg',
+      image: '',
       link: '',
     },
   ],
