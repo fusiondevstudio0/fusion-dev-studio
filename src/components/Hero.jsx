@@ -1112,15 +1112,15 @@ export default function Hero() {
         >
           {/* ---------- PANEL 0 : OUR WORK ---------- */}
           <div className="relative flex h-1/3 flex-col">
-            <div className="relative flex items-start justify-between gap-6 px-6 pt-7 lg:px-12 lg:pt-10">
+            <div className="relative flex items-start justify-between gap-6 px-6 pt-6 lg:px-12 lg:pt-10">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-accent">
                   Our Work
                 </p>
-                <h2 className="mt-3 font-display text-[clamp(2rem,3.4vw,3.8rem)] leading-[1.05] text-white">
+                <h2 className="mt-3 font-display text-[clamp(1.6rem,3.4vw,3.8rem)] leading-[1.05] text-white">
                   Choose a service to explore
                 </h2>
-                <p className="mt-3 max-w-md text-[11px] leading-relaxed text-white/60 lg:text-xs">
+                <p className="mt-3 max-sm:hidden max-w-md text-[11px] leading-relaxed text-white/60 lg:text-xs">
                   A selection of projects we have designed, built and shipped
                   for clients around the world.
                 </p>
@@ -1130,7 +1130,7 @@ export default function Hero() {
 
             <div
               data-scroll
-              className="thin-scroll relative mt-6 grid min-h-0 flex-1 content-start gap-4 overflow-y-auto overscroll-contain px-6 pb-16 md:grid-cols-3 lg:mt-8 lg:gap-6 lg:px-12 lg:pb-20"
+              className="thin-scroll fade-edges relative mt-4 grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-6 pb-24 md:grid-cols-3 lg:mt-8 lg:content-center lg:gap-6 lg:px-12 lg:pb-20"
             >
               {CATEGORIES.map((c, i) => {
                 const items = PROJECTS[c.id] ?? [];
@@ -1190,17 +1190,19 @@ export default function Hero() {
               })}
             </div>
 
-            <button
-              onClick={() => gotoPanel(1)}
-              className="group absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 lg:bottom-6"
-            >
-              <span className="text-[9px] uppercase tracking-[0.3em] text-white/60 transition-colors group-hover:text-white">
-                Scroll to contact us
-              </span>
-              <span className="animate-bounce text-xs text-white/60 group-hover:text-accent">
-                ↓
-              </span>
-            </button>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center bg-gradient-to-t from-[#0b0c11]/95 via-[#0b0c11]/70 to-transparent px-6 pb-3 pt-10 lg:pb-5">
+              <button
+                onClick={() => gotoPanel(1)}
+                className="pointer-events-auto group flex flex-col items-center gap-1"
+              >
+                <span className="whitespace-nowrap text-[9px] uppercase tracking-[0.3em] text-white/60 transition-colors group-hover:text-white">
+                  Scroll to contact us
+                </span>
+                <span className="animate-bounce text-xs text-white/60 group-hover:text-accent">
+                  ↓
+                </span>
+              </button>
+            </div>
           </div>
 
           {/* ---------- PANEL 1 : CONTACT (centered) ---------- */}
