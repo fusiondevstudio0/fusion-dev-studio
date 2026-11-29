@@ -1190,10 +1190,10 @@ export default function Hero() {
               })}
             </div>
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center bg-gradient-to-t from-[#0b0c11]/95 via-[#0b0c11]/70 to-transparent px-6 pb-3 pt-10 lg:pb-5">
+            <div className="relative z-20 shrink-0 border-t border-white/10 bg-[#0b0c11]/40 px-6 py-3 text-center lg:border-0 lg:bg-transparent lg:py-4">
               <button
                 onClick={() => gotoPanel(1)}
-                className="pointer-events-auto group flex flex-col items-center gap-1"
+                className="group inline-flex flex-col items-center gap-1"
               >
                 <span className="whitespace-nowrap text-[9px] uppercase tracking-[0.3em] text-white/60 transition-colors group-hover:text-white">
                   Scroll to contact us
@@ -1222,7 +1222,7 @@ export default function Hero() {
 
             <div
               data-scroll
-              className="thin-scroll fade-edges relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-12 pt-2 lg:px-12 lg:pb-10 lg:pt-2"
+              className="thin-scroll fade-edges relative mt-4 grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-6 pb-6 md:grid-cols-3 lg:mt-8 lg:content-center lg:gap-6 lg:px-12 lg:pb-6"
             >
               {/* Heading + form ek group, window ke beech me */}
               <div className="my-auto flex flex-col gap-8 lg:gap-10">
@@ -1315,12 +1315,12 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center bg-gradient-to-t from-[#0b0c11]/95 via-[#0b0c11]/70 to-transparent px-6 pb-3 pt-10">
+            <div className="relative z-20 shrink-0 border-t border-white/10 bg-[#0b0c11]/40 px-6 py-3 text-center lg:border-0 lg:bg-transparent lg:py-4">
               <button
                 onClick={() => gotoPanel(2)}
-                className="pointer-events-auto group flex flex-col items-center gap-1"
+                className="group inline-flex flex-col items-center gap-1"
               >
-                <span className="text-[9px] uppercase tracking-[0.3em] text-white/60 transition-colors group-hover:text-white">
+                <span className="whitespace-nowrap text-[9px] uppercase tracking-[0.3em] text-white/60 transition-colors group-hover:text-white">
                   Scroll to footer
                 </span>
                 <span className="animate-bounce text-xs text-white/60 group-hover:text-accent">
@@ -1499,7 +1499,7 @@ export default function Hero() {
 
         <div
           data-scroll
-          className="thin-scroll relative mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-8 lg:mt-8 lg:px-10 lg:pb-12"
+          className="thin-scroll relative mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-8 lg:mt-8 lg:px-10 lg:pb-6"
         >
           {list.length === 0 ? (
             <p className="py-20 text-center text-sm text-white/50">
