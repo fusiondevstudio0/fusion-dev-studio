@@ -19,6 +19,7 @@ import shoesImg from '../assets/project_imgs/shoes_web_under_30kb.jpg'
 import selvaImg from '../assets/project_imgs/selva_under_30kb.webp'
 import wp1Img from '../assets/project_imgs/wordpress1.png'
 import wp2Img from '../assets/project_imgs/wordpress2.png'
+import wp3Img from '../assets/project_imgs/fusionRes.jpg'
 
 export const CATEGORIES = [
   {
@@ -54,11 +55,11 @@ export const PROJECTS = {
       link: 'https://car-brand-project-five.vercel.app/',
     },
     {
-      title: 'Feshin E-commerce Store',
-      description: 'E-commerce store built with React, HTML and Tailwind CSS, featuring a modern design and smooth user experience.',
+      title: 'Residential E-commerce Store',
+      description: 'Residential e-commerce store built with React, HTML and Tailwind CSS, featuring a modern design and smooth user experience.',
       tags: ['React', 'HTML', 'Tailwind CSS'],
-      image: feshionImg,
-      link: 'https://feshionia.vercel.app/',
+      image: wp3Img,
+      link: 'https://fusionbuildsprojects.vercel.app/',
     },
     {
       title: 'Shoe Store Website',
@@ -73,6 +74,13 @@ export const PROJECTS = {
       tags: ['React', 'HTML', 'Tailwind CSS'],
       image: selvaImg,
       link: 'https://my-resturent-mu.vercel.app/',
+    },
+    {
+      title: 'Feshin E-commerce Store',
+      description: 'E-commerce store built with React, HTML and Tailwind CSS, featuring a modern design and smooth user experience.',
+      tags: ['React', 'HTML', 'Tailwind CSS'],
+      image: feshionImg,
+      link: 'https://feshionia.vercel.app/',
     },
   ],
   wordpress: [
