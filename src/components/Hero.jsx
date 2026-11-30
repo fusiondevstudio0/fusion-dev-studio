@@ -932,7 +932,7 @@ export default function Hero() {
 
         {/* Stage indicator */}
         <div
-          className="a-up absolute left-6 top-[44%] z-30 flex flex-col gap-2 lg:left-[5.5vw] max-sm:hidden"
+          className="a-up absolute left-6 top-[44%] z-30 flex flex-col gap-2 lg:left-[5.5vw] lg:top-[24%] max-sm:hidden"
           style={{ animationDelay: "1.1s" }}
         >
           {[0, 1, 2].map((i) => (
@@ -960,14 +960,14 @@ export default function Hero() {
 
         {/* ---------- STAGE 0 ---------- */}
         <div className={`absolute inset-0 z-20 ${show(stage === 0)}`}>
-          <h1 className="absolute bottom-[22vh] right-6 text-right font-display text-[clamp(2.6rem,4.9vw,5.8rem)] font-medium leading-[1.04] text-white lg:bottom-[11vh] lg:right-[40vw]">
+          <h1 className="absolute bottom-[22vh] right-6 text-right font-display text-[clamp(2.6rem,4.9vw,5.8rem)] font-medium leading-[1.04] text-white lg:bottom-auto lg:right-auto lg:left-[5.5vw] lg:top-1/2 lg:-translate-y-1/2 lg:text-left [text-shadow:0_2px_30px_rgba(0,0,0,.85)]">
             <Line delay={0.7}>Crafting</Line>
             <Line delay={0.85}>Digital</Line>
             <Line delay={1}>Masterpieces</Line>
           </h1>
 
           <p
-            className="a-up absolute bottom-[9vh] left-6 right-6 text-[11px] leading-relaxed text-white/70 lg:bottom-[13vh] lg:left-[63.5vw] lg:right-auto lg:w-[15vw] lg:min-w-[190px]"
+            className="a-up absolute bottom-[9vh] left-6 right-6 rounded-xl bg-[#06070b]/55 p-3 text-[11px] leading-relaxed text-white/90 backdrop-blur-md [text-shadow:0_1px_12px_rgba(0,0,0,.9)] lg:bottom-auto lg:left-auto lg:right-[6vw] lg:top-[56%] lg:w-[18vw] lg:min-w-[220px] lg:rounded-xl lg:rounded-l-none lg:border-l lg:border-white/40 lg:bg-[#06070b]/60 lg:px-5 lg:py-4 lg:text-xs"
             style={{ animationDelay: "1.4s" }}
           >
             Fusion Dev Studio builds custom websites, WordPress solutions and 3D
