@@ -919,6 +919,22 @@ export default function Hero() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(6,7,11,.75)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#06070b]/70 to-transparent" />
 
+        {/* Readability: ring ki light kam + text ke peeche halka dark blur */}
+        <div className="pointer-events-none absolute inset-0 bg-[#06070b]/10" />
+
+        {/* Stage 0: heading wali left side */}
+        <div
+          className={`pointer-events-none absolute inset-y-0 left-0 w-[50vw] bg-gradient-to-r from-[#06070b]/55 via-[#06070b]/25 to-transparent backdrop-blur-[2px] transition-opacity duration-1000 [-webkit-mask-image:linear-gradient(to_right,black_40%,transparent)] [mask-image:linear-gradient(to_right,black_40%,transparent)] ${
+            stage === 0 ? "opacity-100" : "opacity-0"
+          }`}
+        />
+
+        {/* Stage 2: neeche heading + paragraphs wali side */}
+        <div
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-[45vh] bg-gradient-to-t from-[#06070b]/65 via-[#06070b]/30 to-transparent backdrop-blur-[2px] transition-opacity duration-1000 [-webkit-mask-image:linear-gradient(to_top,black_40%,transparent)] [mask-image:linear-gradient(to_top,black_40%,transparent)] ${
+            stage === 2 ? "opacity-100" : "opacity-0"
+          }`}
+        />
         {/* Watermark cover (top-left corner) */}
         <div className="pointer-events-none absolute left-0 top-0 z-10 h-[9vh] w-[16vw] min-h-[44px] min-w-[120px] bg-[radial-gradient(ellipse_at_top_left,#06070b_55%,transparent_78%)]" />
 
@@ -1036,7 +1052,7 @@ export default function Hero() {
 
         {/* ---------- STAGE 2 : Ideas Engineered ---------- */}
         <div className={`absolute inset-0 z-20 ${show(stage === 2 && !hub)}`}>
-          <h2 className="absolute bottom-[26vh] left-6 font-display text-[clamp(2.4rem,4.6vw,5.4rem)] font-medium leading-[1.06] text-white lg:bottom-[9vh] lg:left-[7vw]">
+          <h2 className="absolute bottom-[26vh] left-6 font-display text-[clamp(2.4rem,4.6vw,5.4rem)] font-medium leading-[1.06] text-white lg:bottom-[9vh] lg:left-[7vw] [text-shadow:0_2px_30px_rgba(0,0,0,.9)]">
             Ideas Engineered
             <br />
             into Scalable
@@ -1045,7 +1061,7 @@ export default function Hero() {
           </h2>
 
           <div className="absolute bottom-[8vh] left-6 right-6 flex flex-col gap-5 lg:left-auto lg:right-[6vw] lg:w-[32vw]">
-            <div className="grid grid-cols-2 gap-5 text-[10px] leading-relaxed text-white/60 lg:text-[11px]">
+            <div className="grid grid-cols-2 gap-5 text-[10px] leading-relaxed text-white/85 [text-shadow:0_1px_12px_rgba(0,0,0,.9)] lg:text-[11px]">
               <p>
                 We design, build and launch products with clean code, sharp UI
                 and a process you can trust.
@@ -1098,7 +1114,7 @@ export default function Hero() {
         role="dialog"
         aria-label="Our work, contact and footer"
         aria-hidden={!hub}
-        className={`fixed inset-x-4 bottom-4 top-[92px] z-[46] overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.06] shadow-[0_30px_120px_rgba(0,0,0,.6)] backdrop-blur-md transition-all duration-700 ${EASE} lg:inset-x-[5.5vw] lg:bottom-[4vh] lg:top-[110px] ${hubState}`}
+        className={`fixed inset-x-4 bottom-4 top-[92px] z-[46] overflow-hidden rounded-[2rem] border border-white/15 bg-[#06070b]/20 shadow-[0_30px_120px_rgba(0,0,0,.6)] backdrop-blur-md transition-all duration-700 ${EASE} lg:inset-x-[5.5vw] lg:bottom-[4vh] lg:top-[110px] ${hubState}`}
       >
         <div className="pointer-events-none absolute inset-0 z-10 rounded-[2rem] bg-gradient-to-b from-white/[0.07] to-transparent" />
 
